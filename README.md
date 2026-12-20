@@ -62,7 +62,7 @@ Vignette. All of them have a live preview and work inside the selection.
 - Full undo history (click any step to go back)
 - **Open Recent** in the File menu, for pictures and projects
 
-**English and Lithuanian** (Edit → Language).
+**English, Lithuanian and Russian** (Edit → Language).
 
 ## Install
 

@@ -1273,6 +1273,7 @@ const MENUS = () => [
       { label: 'Auto', check: () => langPref === 'auto', action: () => changeLang('auto') },
       { label: 'English', check: () => langPref === 'en', action: () => changeLang('en') },
       { label: 'Lietuvių', check: () => langPref === 'lt', action: () => changeLang('lt') },
+      { label: 'Русский', check: () => langPref === 'ru', action: () => changeLang('ru') },
     ] },
   ]],
   [t('Image'), [
@@ -1527,11 +1528,12 @@ document.addEventListener('drop', async (e) => {
 
 // ------------------------------------------------------------------ language & startup
 let langPref = 'auto';
+const autoLang = (loc) => { loc = (loc || '').toLowerCase(); return loc.startsWith('lt') ? 'lt' : /^(ru|uk|be)/.test(loc) ? 'ru' : 'en'; };
 async function changeLang(l) {
   langPref = l;
   await host.setSettings({ language: l });
   const s = await host.getSettings();
-  setLang(l === 'auto' ? (s.locale.toLowerCase().startsWith('lt') ? 'lt' : 'en') : l);
+  setLang(l === 'auto' ? autoLang(s.locale) : l);
   document.documentElement.lang = getLang();
   renderAllChrome();
 }
@@ -1556,7 +1558,7 @@ host.onCloseRequest(async () => {
 (async function start() {
   const s = await host.getSettings();
   langPref = s.language || 'auto';
-  setLang(langPref === 'auto' ? (s.locale.toLowerCase().startsWith('lt') ? 'lt' : 'en') : langPref);
+  setLang(langPref === 'auto' ? autoLang(s.locale) : langPref);
   document.documentElement.lang = getLang();
   if (s.grid) Object.assign(S.grid, s.grid);
   refreshRecent();
